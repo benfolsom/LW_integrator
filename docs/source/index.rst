@@ -10,7 +10,9 @@ particle-in-cell (PIC) solver. Each route has its own numerical and physical
 limits; an exact light-cone root is not an exact trajectory or a complete
 energy balance.
 
-Start with :doc:`overview` and :doc:`quickstart`. For exact charge histories,
+Start with :doc:`overview` and :doc:`quickstart`. The ``lw-simulate`` command
+and the Python API are the primary interfaces. The Tkinter GUI is a beta
+convenience front end; use the CLI or the Python API for studies. For exact charge histories,
 visibility gates, and driver trains, see :doc:`exact_path`. For NumPy, MLX,
 and CuPy PIC and the opt-in K-cloud correction, see :doc:`native_pic`.
 Experimental material and conformal-wall studies use :doc:`boundary`.
@@ -19,9 +21,9 @@ and :doc:`photon_transport` are experimental, opt-in features; see
 :doc:`stochastic_quantum_emission` for the supported routes.
 
 The sampled retarded path is valid when its source history is complete, which
-a preflight guard checks, and when convergence is checked; it is about ten times
+a preflight guard checks, and when convergence is checked. It is about ten times
 faster than the exact path. See :doc:`startup_history` for when to use each, and
-:doc:`recent_changes` for the October audit fixes and the results they affect.
+:doc:`recent_changes` for audit fixes and the results they affect.
 
 Spatial mechanical momentum determines gamma and velocity. The default two
 self-consistency trials check the mass shell; they do not certify force
@@ -32,7 +34,9 @@ The original method is described in *Relativistic beam loading,
 recoil-reduction, and residual-wake acceleration with a covariant
 retarded-potential integrator*
 (`NIM A 1069 (2024) 169988 <https://doi.org/10.1016/j.nima.2024.169988>`_).
-The maintained code includes substantial changes since that publication.
+Its covariant equations of motion remain valid, with minor corrections that the
+maintained code includes; its numerical results are not valid. See
+:ref:`errors-2024-article`.
 
 .. toctree::
    :maxdepth: 1

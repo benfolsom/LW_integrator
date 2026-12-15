@@ -3,7 +3,7 @@
 Recent Changes
 ==============
 
-*Last updated: October 2026*
+*Last updated: December 2026*
 
 The historical :doc:`aneutronic_pair_causality` investigation is also retained
 for context; it is not a current feature or validation claim.
@@ -12,6 +12,19 @@ This page retains dated implementation history. Older examples and numerical
 claims describe their named revisions, not the current defaults. Use
 :doc:`self_consistency`, :doc:`exact_path`, and :doc:`native_pic` for maintained
 configuration guidance, and ``CHANGELOG.md`` for the consolidated release notes.
+
+.. _release_unreleased_docs_pass:
+
+Unreleased: documentation pass
+------------------------------
+
+The README and this guide present the ``lw-simulate`` CLI and the Python API as
+the primary interfaces. The Tkinter GUI is labelled beta and described after
+the CLI material. The README adds a short Python API example and a note on the
+related ``lwi_ring`` package. Local machine paths, internal report filenames and
+task-brief wording were removed from topic pages, and the photon-transport
+math now renders without a Sphinx error. Documentation only; no code or results
+change.
 
 .. _release_0_12_4:
 
@@ -1912,4 +1925,5 @@ For questions or issues:
 1. Enable diagnostic verbosity (``verbosity=2``) for detailed convergence info
 2. Check optimization convergence logs for early stopping behavior
 3. Review the GitHub issue tracker
-4. Consult the peer-reviewed publication (DOI: 10.1016/j.nima.2024.169988)
+4. For the covariant formulation, consult the 2024 article (DOI:
+   10.1016/j.nima.2024.169988) together with :ref:`errors-2024-article`

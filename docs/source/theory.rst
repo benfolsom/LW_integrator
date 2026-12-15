@@ -1,11 +1,11 @@
 Theory primer
 =============
 
-This page distills the physics encoded in the LW Integrator and mirrors the
-notation used in the internal design notes that accompany the project.  It connects the
-covariant Liénard–Wiechert formalism to the concrete data structures exposed in
-``core/trajectory_integrator.py`` and the validation studies under
-``examples/validation``.
+This page summarises the physics in the LW Integrator. It connects the
+covariant Liénard–Wiechert formalism to the data structures exported by
+``core/trajectory_integrator.py`` (a compatibility facade over
+``core/equations.py`` and ``core/integration_runner.py``) and to the reference
+studies under ``examples/validation``.
 
 The main charge integrator uses a native amu--millimetre--nanosecond unit
 system derived from the historical Gaussian-unit formulation.  The production
@@ -405,4 +405,42 @@ The mathematical relationships above surface in the codebase as follows:
 - The notebooks under ``legacy/`` are retained for historical investigations,
   but they are not part of the modern retarded-field workflows.
 
-For deeper derivations and experimental context, see `<https://doi.org/10.1016/j.nima.2024.169988>`_.
+For the original derivation, see `<https://doi.org/10.1016/j.nima.2024.169988>`_,
+read with the note below.
+
+.. _errors-2024-article:
+
+Errors in the 2024 article
+--------------------------
+
+The covariant equations of motion in the 2024 article remain valid, with these
+corrections, all of which the maintained code includes:
+
+* **Eqs. (9), (11) and (12).** The source-acceleration term contains the scalar
+  contraction of the source four-acceleration with the separation four-vector,
+  multiplying the separation; the article evaluates it component by component.
+  This affects only the radiation (acceleration) fields of accelerating
+  sources. The code also stored the source acceleration as dβ/d(ct) where
+  dβ/dt is required, so its acceleration-field terms were a factor c too small.
+  Both are corrected in the sampled-path kernels and checked against finite
+  differences of the exact retarded potential; the exact path uses the
+  standard Liénard–Wiechert field.
+* **Eq. (18).** The radiation-reaction force contains the full derivative
+  d(γF_ext)/dt = γ dF_ext/dt + (dγ/dt) F_ext; the article prints only the
+  second part. The integrator implements the complete form.
+* **Eq. (5).** The source four-position is (c t(τ), r(τ)) with τ the
+  source's proper time.
+* **Eq. (3).** The intermediate approximation of the head-on field peak is
+  inconsistent; the head-on field approaches 4γ²e/R², as in its final line.
+
+The article's numerical results are not valid. The code used for them did not
+solve the retarded-time (light-cone) condition: for near-head-on relativistic
+interactions it evaluated the fields at approximately present source
+positions, overestimating them by about γ^4, and for the bunch-driven cases it
+inferred energies from inconsistent momentum components. The reported energy
+shifts near apertures and irises, the screened-source recoil reduction, the
+residual-field and bunch-driven acceleration and its γ² scaling, the
+enhancement of dielectric laser acceleration, the radiated powers and the
+increase in stopping power should not be used. The maintained code locates the
+retarded time on the source history (see :doc:`exact_path` and
+:doc:`startup_history`).

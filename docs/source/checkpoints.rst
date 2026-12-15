@@ -40,8 +40,8 @@ join trajectories produced by different equations or settings.
 
 The native direct-integrator CLI uses the same flags with ``--config``.
 
-Saved configuration and GUI
----------------------------
+Saved configuration and GUI (beta)
+----------------------------------
 
 The full testbed JSON schema stores the same controls:
 

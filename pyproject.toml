@@ -5,13 +5,13 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "lw-integrator"
 dynamic = ["version"]
-description = "Production-ready Lienard-Wiechert electromagnetic field simulator"
+description = "Lienard-Wiechert retarded-field integrator for relativistic charged-particle beams"
 readme = {file = "README.md", content-type = "text/markdown"}
 authors = [{name = "Ben Folsom"}]
 license = {text = "GPL-3.0"}
 keywords = ["physics", "electromagnetic", "simulation", "lienard-wiechert", "relativity"]
 classifiers = [
-    "Development Status :: 5 - Production/Stable",
+    "Development Status :: 4 - Beta",
     "Intended Audience :: Science/Research",
     "Topic :: Scientific/Engineering :: Physics",
     "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",

@@ -1,9 +1,6 @@
 Photon transport (opt-in)
 =========================
 
-.. role:: photon-math(raw)
-   :format: html
-
 Photons as particles
 --------------------------------------------------
 
@@ -44,7 +41,7 @@ Scattering and the density model
 --------------------------------------------------
 
 Each charged physical target contributes a lab-frame top-hat density of
-:photon-math:`<span class="math">$1/(4\pi R^3/3)$</span>` within ``interaction_radius_mm`` of its position.
+:math:`1/(4\pi R^3/3)` within ``interaction_radius_mm`` of its position.
 At each photon substep, target positions are linearly interpolated between
 the previous and current accepted charge positions at that photon's lab time.
 No target position is extrapolated. The emitter is excluded from its own
@@ -56,7 +53,7 @@ particle sampling before interpreting rates. Free-target scattering neglects
 binding, nuclear structure, screening, and stimulated processes.
 
 Transform the incident photon into the instantaneous target rest frame. For
-:photon-math:`<span class="math">$x=E_\gamma^*/(mc^2)$</span>` and :photon-math:`<span class="math">$r=1/[1+x(1-\cos\theta)]$</span>`, sample the unpolarised
+:math:`x=E_\gamma^*/(mc^2)` and :math:`r=1/[1+x(1-\cos\theta)]`, sample the unpolarised
 Klein–Nishina differential cross-section [PT_KN]_:
 
 .. math::
@@ -64,13 +61,13 @@ Klein–Nishina differential cross-section [PT_KN]_:
 
    $\frac{d\sigma}{d\Omega}=\frac{r_0^2}{2}r^2(r+r^{-1}-\sin^2\theta)$
 
-where :photon-math:`<span class="math">$r_0=q^2/(mc^2)$</span>` in Gaussian units. The low-energy limit is Thomson
+where :math:`r_0=q^2/(mc^2)` in Gaussian units. The low-energy limit is Thomson
 scattering. Electron and positron targets have the usual free-lepton meaning.
 Applying the same mass/charge kernel to another charged target assumes a free,
 pointlike spin-half object; it is not a validated ion or composite-target model.
 
 The lab collision rate per target is
-:photon-math:`<span class="math">$W=n_{\rm lab}\sigma_{\rm KN}(E_\gamma^*)c(1-\boldsymbol\beta\cdot\hat n)$</span>`.
+:math:`W=n_{\rm lab}\sigma_{\rm KN}(E_\gamma^*)c(1-\boldsymbol\beta\cdot\hat n)`.
 The invariant flux factor includes target motion; the lab density needs no
 additional gamma factor. The sampled rest-frame photon direction is boosted
 back. The lab invariant energy relation and momentum balance determine the
@@ -82,8 +79,8 @@ Strong-field pair conversion
 --------------------------------------------------
 
 The spin-averaged, unpolarised constant-crossed-field LCFA uses the Ritus
-kernel [PT_Ritus]_ [PT_Review]_ [PT_King]_. With energy fraction :photon-math:`<span class="math">$f$</span>`, photon energy
-:photon-math:`<span class="math">$E_\gamma$</span>`, and :photon-math:`<span class="math">$z=2/[3\chi_\gamma f(1-f)]$</span>`:
+kernel [PT_Ritus]_ [PT_Review]_ [PT_King]_. With energy fraction :math:`f`, photon energy
+:math:`E_\gamma`, and :math:`z=2/[3\chi_\gamma f(1-f)]`:
 
 .. math::
    :nowrap:
@@ -92,13 +89,13 @@ kernel [PT_Ritus]_ [PT_Review]_ [PT_King]_. With energy fraction :photon-math:`<
 
 
 Here
-:photon-math:`<span class="math">$\chi_\gamma=(E_\gamma/mc^2)\lvert\mathbf E_\perp+\hat n\times\mathbf B\rvert/E_S$</span>`
-and :photon-math:`<span class="math">$E_S=m^2c^3/(\lvert e\rvert\hbar)$</span>`. Fields use native Gaussian units. Numerical
+:math:`\chi_\gamma=(E_\gamma/mc^2)\lvert\mathbf E_\perp+\hat n\times\mathbf B\rvert/E_S`
+and :math:`E_S=m^2c^3/(\lvert e\rvert\hbar)`. Fields use native Gaussian units. Numerical
 quadrature constructs the rate using 128 Gauss–Legendre nodes with a cosine
 change of variable. The 4097-point energy-split CDF is built only for an accepted
 conversion. Both calculations retain finite-energy support, unlike a rate
 table depending on the field parameter alone. A finite-energy cap
-restricts :photon-math:`<span class="math">$mc^2/E_\gamma&lt;f&lt;1-mc^2/E_\gamma$</span>`; photons at or below twice the
+restricts :math:`mc^2/E_\gamma<f<1-mc^2/E_\gamma`; photons at or below twice the
 rest energy cannot convert in this prescription. This is an additional
 high-energy modelling restriction, not a general threshold for field-assisted
 pair production. At high energy the energy fraction approximates the LCFA
@@ -107,14 +104,14 @@ spin, polarisation, transverse pair angles, and low-energy validity remain open.
 LCFA in a rapidly varying Coulomb field requires independent justification.
 Numerical accuracy is not uniform at small field parameters: the existing
 Bessel-tail table limits relative accuracy in the exponentially suppressed
-tail. The earlier rate error below :photon-math:`<span class="math">$8\times10^{-7}$</span>`
-applied only to the measured cases at :photon-math:`<span class="math">$\chi_\gamma=1,3,10$</span>`
-and :photon-math:`<span class="math">$E_\gamma=1000mc^2$</span>`, not all field strengths or energies.
+tail. The earlier rate error below :math:`8\times10^{-7}`
+applied only to the measured cases at :math:`\chi_\gamma=1,3,10`
+and :math:`E_\gamma=1000mc^2`, not all field strengths or energies.
 
 The outgoing particles have collinear momenta and exactly on-shell energies.
 This is a collinear LCFA angular prescription, not the exact angular QED kernel.
 A photon alone cannot conserve four-momentum while producing two massive
-particles. Each event records :photon-math:`<span class="math">$Q=p_-+p_+-k$</span>` so :photon-math:`<span class="math">$k+Q=p_-+p_+$</span>` to roundoff. The
+particles. Each event records :math:`Q=p_-+p_+-k` so :math:`k+Q=p_-+p_+` to roundoff. The
 background field/source system receives the unresolved exchange. The ledger
 does not apply an invented recoil to an ion or close the field-energy budget.
 
@@ -136,8 +133,8 @@ Interaction channels compete through their summed rate. Each substep draws an
 exponential waiting time using that rate; an interaction occurs at the sampled
 time if it precedes the substep boundary. Its channel is selected in proportion
 to the channel rate. The substep event probability is
-:photon-math:`<span class="math">$1-e^{-W\Delta t}$</span>`. Substeps bound the optical depth
-:photon-math:`<span class="math">$W\Delta t$</span>` by
+:math:`1-e^{-W\Delta t}`. Substeps bound the optical depth
+:math:`W\Delta t` by
 ``max_probability`` and travel by both ``max_step_mm`` and one quarter of the
 interaction radius. Rates are recalculated after each event. No probability
 is clipped. Survival is exponential for the piecewise constant rate; spatial

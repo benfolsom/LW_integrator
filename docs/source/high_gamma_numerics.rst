@@ -9,8 +9,8 @@ High-gamma retarded-field numerics
    These reports are not fresh validation or universal accuracy guarantees.
 
 Audit of ``8d42ba6`` on ``feature/high-gamma-numerics``, 2026-10-02.
-The initial audit below records the design-decision boundary. Ben's
-2026-10-02 decision retains the production quintic position, beta, and
+The initial audit below records the design-decision boundary. The
+2026-10-02 design decision retains the production quintic position, beta, and
 beta-prime contract. Stage 1 is implemented for exact local kinematics and
 analytic inertial boundaries. Stage 2 now implements stored light-cone charge
 worldlines and optional endpoint-constrained proper velocity. The original
@@ -413,7 +413,7 @@ $7.43\times10^{-12}$ mm, with measured orders 6.52–6.76. Differences from the
 default decrease at the same scale as interpolation error. This does not
 change the accepted integrator's global order. The 1,200-step moderate-speed
 exact-path comparison agrees at roundoff; runtime results and complete checks
-were attributed to ``codex_report_stage2.md``, which is not distributed here.
+were recorded in a Stage 2 study report that is not distributed here.
 The inspectable controls are ``tests/unit/test_high_gamma_precise_charge.py``
 and ``tests/unit/test_high_gamma_stored_history.py`` with fixture
 ``tests/unit/data/high_gamma_uniform_charge.json``. They describe their own

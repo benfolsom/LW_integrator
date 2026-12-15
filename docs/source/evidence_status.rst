@@ -2,20 +2,20 @@ Historical evidence and reproduction limits
 ===========================================
 
 This index distinguishes inspectable source and tests from historical numerical
-results whose complete artifacts are missing. The source baseline checked for
-this documentation correction is commit
+results whose complete artifacts are missing. The October 2026 documentation
+audit that compiled this index checked commit
 ``3032cb4906e05da72c6f0f31dcf7267a5c5c0eb1``. Tracked test definitions and
 scripts specify bounded checks; their presence is not evidence that a quoted
 historical campaign passed, nor that every solver route converges physically.
 
-High-gamma Stage 2 results cite ``codex_report_stage2.md``, which is absent.
+High-gamma Stage 2 results cite a study report that is not distributed.
 The tracked ``tests/unit/test_high_gamma_precise_charge.py`` and
 ``tests/unit/test_high_gamma_stored_history.py`` use
 ``tests/unit/data/high_gamma_uniform_charge.json``. These supply inspectable
 fixture-level controls, but not the missing measured-order run report.
 
-PIC correction results cite ``codex_report_pic_correction_k_7_convergence.md``
-and ``codex_report_pic_correction_k_8_coupling.md``, neither distributed here.
+PIC correction results cite separate convergence and coupling study reports,
+neither distributed here.
 The tracked ``scripts/study_pic_correction_k_convergence.py``,
 ``scripts/summarize_pic_correction_k_convergence.py``, and
 ``scripts/study_pic_correction_k_coupling.py`` describe reproduction workflows.
@@ -42,14 +42,14 @@ failed magnetic proxy lack their complete versioned inputs and outputs here.
 not material-transport or detector-spectrum validation. The proxy remains a
 failure; no missing evidence is treated as a passing result.
 
-The README ideal-screening figure also lacks its generating calculation,
-exact-field comparison inputs, revision, and result table. Its former precise
-gain and agreement claims have been removed. Historical sweep configurations
-are not a substitute for those artifacts.
+An ideal-screening figure shown in earlier README revisions lacked its
+generating calculation, exact-field comparison inputs, revision, and result
+table. The figure and its gain and agreement claims are no longer shown.
+Historical sweep configurations are not a substitute for those artifacts.
 
 Closing these gaps requires a durable archive with exact source revisions,
 input configurations, reference datasets and licenses, reproduction commands,
 convergence settings, output arrays, checksums, and the associated report.
-No such archive is published by this documentation correction. The remaining
+No such archive is published with this documentation. The remaining
 historical claims are explicitly qualified rather than supplied with invented
 links or reconstructed results.

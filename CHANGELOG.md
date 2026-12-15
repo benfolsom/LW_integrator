@@ -2,6 +2,38 @@
 
 ## Unreleased
 
+### Documentation
+
+- Citations of the 2024 NIM A article now state its errors: a new section
+  in the theory page lists the equation corrections (all included in the
+  code) and the invalid numerical results; README, index and overview link
+  to it.
+
+## v0.12.5 — 2026-12-15 — documentation tidy
+
+### Documentation
+
+- README and guide present the `lw-simulate` CLI and the Python API as the
+  primary interfaces; the Tkinter GUI is labelled beta, its screenshot is no
+  longer at the top of the README, and its install and launch steps follow the
+  CLI material.
+- README adds a short Python API example and a "Related packages" note on
+  `lwi_ring`.
+- Removed local machine paths, internal report filenames and personal or
+  task-brief wording from topic pages; references to undistributed reports now
+  say so.
+- Resolved open-decision wording in the exact macroparticle audit page, which
+  Part 2 of the same page already settles; removed dated "as of" phrasing from
+  the adaptive-timestep page.
+- Converted raw-HTML math in the photon-transport page to `:math:`, fixing a
+  Sphinx error, and replaced Unicode superscripts in prose.
+
+### Packaging
+
+- Package description and classifier no longer claim production status
+  (`Development Status :: 4 - Beta`); Read the Docs builds with Python 3.11
+  (the package requires 3.10 or later).
+
 ## v0.12.4 — 2026-10-28 — README restructure, Python 3.10
 
 ### Packaging

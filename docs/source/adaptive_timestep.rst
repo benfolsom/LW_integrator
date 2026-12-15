@@ -14,8 +14,8 @@ steps, but neither completion nor accuracy is guaranteed. This page covers
 supported legacy/image routes. Exact histories reject these adaptive substeps;
 use the separate shared-lab-time controller in :doc:`multirate_return`.
 
-As of **February 2026**, the system uses **auto-calculated parameters** to
-ensure mathematical consistency and prevent configuration errors.
+The system derives its refinement limits automatically (since February 2026)
+so that they stay consistent and cannot be misconfigured.
 
 Key Features
 ------------
@@ -79,10 +79,10 @@ is subtracted from it to obtain the full-reduction boundary.
 Configuration
 =============
 
-Auto-Calculated Parameters (February 2026)
--------------------------------------------
+Auto-Calculated Parameters
+----------------------------
 
-As of February 2026, the refinement limits derive from **2 independent parameters**:
+The refinement limits derive from **2 independent parameters**:
 
 .. code-block:: python
 
@@ -267,8 +267,8 @@ Direct API Usage
        adaptive_timestep=adaptive_config,
    )
 
-GUI Configuration
-=================
+GUI Configuration (beta)
+========================
 
 In the GUI, navigate to **Stability** tab → **Adaptive Timestep**:
 
@@ -387,8 +387,8 @@ Enable verbose diagnostics:
    Step 52: Cooldown complete - probing stability with reduced timestep (0/3 stable)
    Step 55: Probing successful. Returning to base timestep 1.000e-06 ns
 
-Batched Logging (February 2026)
---------------------------------
+Batched Logging
+---------------
 
 For GUI applications, use batched logging to prevent unresponsiveness:
 
@@ -419,9 +419,9 @@ Common Issues
 
 **Issue**: Time discontinuities (particle "jumps" in trajectory)
 
-**Cause**: ``max_substeps_per_step`` too small (now auto-calculated, shouldn't occur)
+**Cause**: ``max_substeps_per_step`` too small (now auto-calculated; this should not occur)
 
-**Solution**: Update to February 2026 version with auto-calculation
+**Solution**: Use a version from February 2026 or later, which calculates the limit automatically
 
 
 **Issue**: Integration never completes (stuck in refinement loop)

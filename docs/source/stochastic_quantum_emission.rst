@@ -228,7 +228,7 @@ as do provisional evaluations while that split remains in the window.
 Thus one isolated kick no longer forces a full rebuild for every later step.
 For N accepted rows and K well-separated split events, full-rebuild work is
 bounded by O(KN), in addition to ordinary incremental preparation. Frequent
-kicks or gate switches can still give O(N²) preparation cost. Unmanaged lists,
+kicks or gate switches can still give O(N^2) preparation cost. Unmanaged lists,
 history rewrites, and checkpoint reloads also require full preparation.
 Explicit instantaneous-acceleration histories with split metadata retain full
 reconstruction. Dipole trial preparation retains its existing prefix-copy cost.
@@ -299,7 +299,7 @@ emission trials on the most recent active interval. Each photon records
 native energy, pre-emission kinetic energy, time in ns, position in mm,
 direction, unavailable polarisation, before/after mechanical four-momenta,
 photon four-momentum, and background impulse. One native momentum unit is
-one amu mm/ns, and one native energy unit is one amu mm²/ns².
+one amu mm/ns, and one native energy unit is one amu mm^2/ns^2.
 
 Pairs evaluate the field at the interval start, but sample photon energy from
 the end-of-interval momentum using that start-of-interval chi. This emission

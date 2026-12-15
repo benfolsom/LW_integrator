@@ -6,49 +6,28 @@ confirm that the regression tooling works on your machine. The README has the
 short installation and command summary; this page goes through first runs in
 more detail. Python 3.10 or later is required.
 
-1. Use a compatible existing environment if one is available. For a shared
-   Pixi workspace, select its compatible environment and run from this checkout;
-   do not install this checkout as editable into a shared environment. Otherwise,
-   create a project-specific environment outside the synchronized work tree:
+The ``lw-simulate`` command and the Python API are the primary interfaces. The
+Tkinter GUI is a beta convenience front end; use the CLI or the Python API for
+studies.
+
+1. Create a project-specific environment and install the package with the
+   development and documentation extras:
 
    .. code-block:: bash
 
       git clone https://github.com/benfolsom/LW_integrator/
       cd LW_integrator
-      python3 -m venv "$HOME/.venvs/lw-integrator"
-      source "$HOME/.venvs/lw-integrator/bin/activate"
+      python3 -m venv .venv
+      source .venv/bin/activate
       python -m pip install --upgrade pip
       python -m pip install -e ".[dev,docs]"
 
-   Keep environments and package caches outside synchronized source directories.
    The ``dev`` extra supplies testing and development tools; ``docs`` supplies
    Sphinx and notebook rendering dependencies. Interactive notebooks also need
-   the ``examples`` extra. The GUI needs Tkinter, which is installed at system
-   level (see the README).
+   the ``examples`` extra. Only the optional GUI needs Tkinter (see the last
+   step below).
 
-2. Launch the GUI:
-
-   .. code-block:: bash
-
-      python -m lw_integrator.gui
-
-   The GUI has three modes:
-
-   * **Single Run Mode** (Main tab): Configure and execute individual simulations
-     with real-time progress tracking, trajectory visualization, and interactive
-     energy/position analysis. Export results in CSV, JSON, or NPZ formats. For
-     new particle setups, prefer the ``Manual Particle Config`` tab so full 3D
-     rider/driver JSON can be entered directly.
-
-   * **Blind Sweep Mode** (Sweep/Optimization tab): Parameter sweeps over aperture
-     radius, particle energy, transverse offset, and starting positions with
-     auto-timestep calculation and configurable trajectory saving.
-
-   * **Optimization Mode** (Sweep/Optimization tab): Global optimization using
-     Genetic Algorithm, Differential Evolution, Nelder-Mead, or Multi-start
-     methods with convergence detection and top-N result saving.
-
-3. Exercise the command-line entry point:
+2. Run the command-line entry point:
 
    .. code-block:: bash
 
@@ -71,14 +50,14 @@ more detail. Python 3.10 or later is required.
 
       lw-simulate --config my_scenario.json --output results.json
 
-   **Run an existing GUI/testbed configuration unchanged:**
+   **Run an existing testbed configuration unchanged:**
 
    .. code-block:: bash
 
       lw-simulate --testbed-config configs/run_configs/example_b2b_counter_propagating_proton_bunches.json \
         --output testbed_report.json
 
-   Use ``--testbed-config`` for the full GUI/testbed JSON schema
+   Use ``--testbed-config`` for the full testbed JSON schema
    (``rider_params``, ``driver_params``, and ``core_params``). It loads the
    configuration through ``SimulationOptions`` and executes ``run_testbed()``,
    preserving the configured 3D particle setup, beamline geometry, source
@@ -252,7 +231,7 @@ more detail. Python 3.10 or later is required.
    ``lw_integrator.cli.main`` with a list of CLI-style arguments; see
    ``examples/entrypoint_demo.py`` for a minimal example.
 
-4. Generate the HTML documentation locally:
+3. Generate the HTML documentation locally:
 
    .. code-block:: bash
 
@@ -260,7 +239,7 @@ more detail. Python 3.10 or later is required.
 
    Open ``docs/build/html/index.html`` in a browser to browse the rendered pages.
 
-5. Run the integration and CLI/GUI parity checks relevant to your change:
+4. Run the integration and CLI/GUI parity checks relevant to your change:
 
    .. code-block:: bash
 
@@ -270,7 +249,7 @@ more detail. Python 3.10 or later is required.
    These tests exercise maintained end-to-end solver paths and the intended
    headless baseline for sweep behavior.
 
-6. Run a macroparticle simulation (conducting-wall mode):
+5. Run a macroparticle simulation (conducting-wall mode) from Python:
 
    .. code-block:: python
 
@@ -303,7 +282,7 @@ more detail. Python 3.10 or later is required.
    prescription. It does not establish emittance evolution. Its manual proper
    timestep is illustrative; choose and refine it for the intended geometry.
 
-7. Run a full 3D off-axis beam simulation:
+6. Run a full 3D off-axis beam simulation from Python:
 
    .. code-block:: python
 
@@ -342,6 +321,31 @@ more detail. Python 3.10 or later is required.
    positioning. The bunch centroid starts 0.05 μm off-axis in ``x`` with a full
    3D spread: transverse disk radius 0.01 μm and longitudinal span 0.02 μm along
    the propagation axis.
+
+7. Optionally, launch the GUI (beta):
+
+   .. code-block:: bash
+
+      python -m lw_integrator.gui
+
+   The GUI is a beta convenience front end; use the CLI or the Python API for
+   studies. It needs Tkinter, which is installed at system level (see the
+   README). It has three modes:
+
+
+   * **Single Run Mode** (Main tab): Configure and execute individual simulations
+     with real-time progress tracking, trajectory visualization, and interactive
+     energy/position analysis. Export results in CSV, JSON, or NPZ formats. For
+     new particle setups, prefer the ``Manual Particle Config`` tab so full 3D
+     rider/driver JSON can be entered directly.
+
+   * **Blind Sweep Mode** (Sweep/Optimization tab): Parameter sweeps over aperture
+     radius, particle energy, transverse offset, and starting positions with
+     auto-timestep calculation and configurable trajectory saving.
+
+   * **Optimization Mode** (Sweep/Optimization tab): Global optimization using
+     Genetic Algorithm, Differential Evolution, Nelder-Mead, or Multi-start
+     methods with convergence detection and top-N result saving.
 
 Next steps
 ----------

@@ -105,11 +105,11 @@ need separate derivative convergence evidence before they can be combined
 with RR. No analytic force-gradient API or continuous trajectory derivative
 is introduced by this implementation.
 
-The evidence report is ``codex_report_pic_correction_k_8_coupling.md``.
+The evidence report is not distributed with this repository.
 ``scripts/study_pic_correction_k_coupling.py`` runs the coupled controls,
 the committed RR-off replay, and an independent smooth-force derivative
-comparison. Figures and numerical artifacts are under
-``~/compute-data/pic_correction_k/8_coupling/``.
+comparison. Figures and numerical artifacts are stored outside the repository
+and are not distributed; see :doc:`evidence_status`.
 
 The force and reservoir formulas follow equations 95 and 97–100 of
 `Medina (2006) <https://arxiv.org/html/physics/0508031v3#S8>`_.
