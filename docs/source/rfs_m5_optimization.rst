@@ -299,7 +299,8 @@ representation, not the fully relativistic RFS model.  The slow-speed
 a limiting check.  The covariant response follows `Rafelski, Formanek, and
 Steinmetz <https://doi.org/10.1140/epjc/s10052-017-5493-2>`_, while the
 ordinary canonical-potential architecture follows the published
-`LW integrator formulation <https://doi.org/10.1016/j.nima.2024.169988>`_.
+`LW integrator formulation <https://doi.org/10.1016/j.nima.2024.169988>`_
+(with the corrections listed in :ref:`errors-2024-article`).
 
 The analytical derivative is valid within one smooth, timelike quintic source
 segment.  The provider proves a conservative observer-derivative margin from

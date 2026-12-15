@@ -1925,4 +1925,5 @@ For questions or issues:
 1. Enable diagnostic verbosity (``verbosity=2``) for detailed convergence info
 2. Check optimization convergence logs for early stopping behavior
 3. Review the GitHub issue tracker
-4. Consult the peer-reviewed publication (DOI: 10.1016/j.nima.2024.169988)
+4. For the covariant formulation, consult the 2024 article (DOI:
+   10.1016/j.nima.2024.169988) together with :ref:`errors-2024-article`

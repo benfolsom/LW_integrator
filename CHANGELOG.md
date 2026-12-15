@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Documentation
+
+- Citations of the 2024 NIM A article now state its errors: a new section
+  in the theory page lists the equation corrections (all included in the
+  code) and the invalid numerical results; README, index and overview link
+  to it.
+
 ## v0.12.5 — 2026-12-15 — documentation tidy
 
 ### Documentation

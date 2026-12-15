@@ -10,7 +10,9 @@ for studies. The method is described in *Relativistic beam loading,
 recoil-reduction, and residual-wake acceleration with a covariant
 retarded-potential integrator*
 (`doi:10.1016/j.nima.2024.169988 <https://doi.org/10.1016/j.nima.2024.169988>`_,
-`arXiv:2310.03850 <https://arxiv.org/abs/2310.03850>`_).
+`arXiv:2310.03850 <https://arxiv.org/abs/2310.03850>`_); its equations of
+motion remain valid with minor corrections, its numerical results do not (see
+:ref:`errors-2024-article`).
 This page summarises the main parts of the repository.
 
 High-level anatomy

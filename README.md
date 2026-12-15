@@ -9,8 +9,10 @@ bunch-to-bunch energy exchange. The method is described in
 _Relativistic beam loading, recoil-reduction, and residual-wake acceleration
 with a covariant retarded-potential integrator_
 ([Nucl. Instrum. Methods Phys. Res. A 1069 (2024) 169988](https://doi.org/10.1016/j.nima.2024.169988),
-[arXiv:2310.03850](https://arxiv.org/abs/2310.03850)). The maintained code
-includes substantial changes since that publication.
+[arXiv:2310.03850](https://arxiv.org/abs/2310.03850)). Its covariant equations
+of motion remain valid, with minor corrections that the maintained code
+includes; its numerical results are not valid, because the code used for them
+did not solve the retarded-time (light-cone) condition. See [errors in the 2024 article](docs/source/theory.rst#errors-in-the-2024-article).
 
 **Documentation:** [lw-integrator.readthedocs.io/en/latest](https://lw-integrator.readthedocs.io/en/latest)
 (sources in [`docs/source`](docs/source)). **Release notes:** [CHANGELOG.md](CHANGELOG.md).
@@ -232,6 +234,9 @@ driver for space-charge-compensated proton rings, builds on this integrator.
 
 ## Citation and licence
 
-If you use LWI in published work, please cite the article above
-(DOI [10.1016/j.nima.2024.169988](https://doi.org/10.1016/j.nima.2024.169988)).
+If you use LWI in published work, please cite the repository and the version
+used. Cite the article above
+(DOI [10.1016/j.nima.2024.169988](https://doi.org/10.1016/j.nima.2024.169988))
+only for the covariant formulation, not for its numerical results; see
+[errors in the 2024 article](docs/source/theory.rst#errors-in-the-2024-article).
 LWI is released under the GPL-3.0 licence; see [LICENSE](LICENSE).

@@ -34,7 +34,9 @@ The original method is described in *Relativistic beam loading,
 recoil-reduction, and residual-wake acceleration with a covariant
 retarded-potential integrator*
 (`NIM A 1069 (2024) 169988 <https://doi.org/10.1016/j.nima.2024.169988>`_).
-The maintained code includes substantial changes since that publication.
+Its covariant equations of motion remain valid, with minor corrections that the
+maintained code includes; its numerical results are not valid. See
+:ref:`errors-2024-article`.
 
 .. toctree::
    :maxdepth: 1
