@@ -33,7 +33,7 @@ spacing independently. Keep ``refit_every=1`` and ``evaluation_every=1``.
 Sparse causal evaluations failed the crossing accuracy screen in the earlier
 cadence study, even when they reduced cost substantially.
 
-With a 0.15 mm correction half extent, 4³ nodes, and a 48³ PIC mesh
+With a 0.15 mm correction half extent, 4^3 nodes, and a 48^3 PIC mesh
 with 2 mm lab half extent, the joint public-path total-field errors are
 0.333%, 0.103%, and 0.061% for acceleration, the electron-source crossing,
 and the proton-source crossing, respectively. These are frozen-state
@@ -44,8 +44,8 @@ refining each component remains necessary.
 The earlier million-particle timing measured 2.51–2.72 s per warm correction
 step at these settings, including source refits, correction evaluation,
 observer gathering, and a correction kick. It excludes the ordinary PIC
-field solve. A 7³ lattice evaluates 5.36 times as many nodes as a 4³ lattice;
-a 13³ lattice evaluates 34.33 times as many. Larger patches need an explicit
+field solve. A 7^3 lattice evaluates 5.36 times as many nodes as a 4^3 lattice;
+a 13^3 lattice evaluates 34.33 times as many. Larger patches need an explicit
 accuracy and cost reason.
 
 For prescribed acceleration, the experimental opt-in midpoint predictor substantially
@@ -70,13 +70,13 @@ replacement errors against each finite reference.
 Evidence and reproduction
 -------------------------
 
-The detailed error budget, measured costs, limitations, and commit proposal
-are in ``codex_report_pic_correction_k_7_convergence.md``. Scripts
+The detailed error budget, measured costs, and limitations are in a study
+report that is not distributed with this repository. Scripts
 ``scripts/study_pic_correction_k_convergence.py`` and
 ``scripts/summarize_pic_correction_k_convergence.py`` reproduce the new scans
 and assemble explicitly identified checkpoint evidence. Numerical arrays,
 JSON tables, figures, provenance hashes, and test logs are stored outside the
-checkout under ``~/compute-data/pic_correction_k/7_convergence/``.
+repository and are not distributed; see :doc:`evidence_status`.
 
 Experimental near-field reference
 ---------------------------------

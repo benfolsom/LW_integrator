@@ -1,8 +1,8 @@
 Validation and Regression
 =========================
 
-Supported validation now centers on the maintained core, CLI, GUI, and plotting
-entry points.  Historical comparison notebooks remain in the repository as
+Supported validation centres on the maintained core, CLI, and plotting entry
+points. The beta GUI shares the CLI's ``run_testbed()`` code path.  Historical comparison notebooks remain in the repository as
 reference material, but they are not the baseline for new workflows.
 
 Automated Checks
@@ -78,8 +78,8 @@ The report compares every public trajectory array and side channel for rider
 and driver, records cold and warm timings separately, and leaves the input
 configuration unchanged.
 
-Strict compiled helpers: October 2026
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Strict compiled helpers
+~~~~~~~~~~~~~~~~~~~~~~~
 
 The maintained compiled exact path now compiles null-coordinate knot residuals
 and polynomial sampling, retaining Python powers and NumPy derivative
@@ -89,7 +89,7 @@ accepted-history buffers. Dispatch uses at most two Numba workers at 64 or
 more pairs; one-worker callers remain serial. The caller's worker mask is
 restored, and failed worker rows return to ordered serial error handling.
 
-Reported complete warm runs cover crossing and same-bunch cases with
+Complete warm runs reported in October 2026 cover crossing and same-bunch cases with
 16, 64, and 256 particles, 12 accepted updates, inertial prehistory, Medina/LAD,
 and two fixed-geometry trials, without smearing. On Darwin arm64 the gains
 are 1.58–1.73× with one worker and 1.57–1.74× with two, roughly 1.6–1.7×.
@@ -104,12 +104,8 @@ dispatch with bit-identical outputs. This preserves each backend's earlier
 arithmetic; it does not assert bitwise equality between different backends or
 establish independent physics convergence.
 
-The report is ``codex_report_exact_cpu_speedup.md`` in the
-``LW_integrator-exact-cpu-speedup`` checkout. The historical reproduction
-harness is ``studies/exact_cpu_speedup/README.md`` in that sibling checkout,
-not in this documentation branch; evidence is under
-``~/compute-data/exact_cpu_speedup/``. Those paths are historical locators,
-not a public reproduction route; see :doc:`evidence_status`.
+The study report, its reproduction harness, and the timing evidence are kept
+outside this repository and are not distributed; see :doc:`evidence_status`.
 
 Full-strict backend comparison
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -204,7 +200,7 @@ Maintained Plotting Validation
 
 Sweep post-processing should use the packaged commands:
 
-* ``lw-generate-sweep-heatmap`` for publication-quality sweep heatmaps.
+* ``lw-generate-sweep-heatmap`` for sweep heatmaps.
 * ``lw-plot-latest-live`` to follow the newest sweep log.
 * ``lw-plot-from-logcache-live`` for a specific sweep log in static or live mode.
 * ``lw-plot-trajectory`` for saved single-run JSON or NPZ trajectory files.
@@ -235,7 +231,7 @@ Reference Notebooks
 ``examples/validation/core_vs_legacy_benchmark.ipynb`` and
 ``examples/validation/integrator_testbed.ipynb`` are kept as historical
 reference notebooks.  They may be useful for understanding older analysis
-paths, but active development should prefer the maintained CLI, GUI, and pytest
+paths, but active development should prefer the maintained CLI and pytest
 coverage described above.
 
 When a validation run reveals a regression, preserve the config, command, and

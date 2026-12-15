@@ -1,11 +1,11 @@
 Theory primer
 =============
 
-This page distills the physics encoded in the LW Integrator and mirrors the
-notation used in the internal design notes that accompany the project.  It connects the
-covariant Liénard–Wiechert formalism to the concrete data structures exposed in
-``core/trajectory_integrator.py`` and the validation studies under
-``examples/validation``.
+This page summarises the physics in the LW Integrator. It connects the
+covariant Liénard–Wiechert formalism to the data structures exported by
+``core/trajectory_integrator.py`` (a compatibility facade over
+``core/equations.py`` and ``core/integration_runner.py``) and to the reference
+studies under ``examples/validation``.
 
 The main charge integrator uses a native amu--millimetre--nanosecond unit
 system derived from the historical Gaussian-unit formulation.  The production

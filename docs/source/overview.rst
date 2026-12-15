@@ -2,14 +2,16 @@ Overview
 ========
 
 The LW Integrator (LWI) is a covariant electromagnetic particle tracking code
-tuned for accelerator physics studies.  The maintained implementation lives in ``core/``,
-with CLI and GUI workflows layered on top through ``lw_integrator/`` and
-``optimization/``.  The method is
-described in *Relativistic beam loading, recoil-reduction, and residual-wake
-acceleration with a covariant retarded-potential integrator*
-(``https://doi.org/10.1016/j.nima.2024.169988`` / ``https://arxiv.org/abs/2310.03850``).
-This page summarises the pieces you will encounter when navigating the
-repository.
+for accelerator physics studies. The maintained implementation lives in
+``core/``. The ``lw-simulate`` command and the Python API in ``lw_integrator/``
+and ``optimization/`` are the primary interfaces. A Tkinter GUI is also
+provided; it is a beta convenience front end, so use the CLI or the Python API
+for studies. The method is described in *Relativistic beam loading,
+recoil-reduction, and residual-wake acceleration with a covariant
+retarded-potential integrator*
+(`doi:10.1016/j.nima.2024.169988 <https://doi.org/10.1016/j.nima.2024.169988>`_,
+`arXiv:2310.03850 <https://arxiv.org/abs/2310.03850>`_).
+This page summarises the main parts of the repository.
 
 High-level anatomy
 ------------------
@@ -28,8 +30,8 @@ High-level anatomy
     metadata for supported reduced runs.
     ``self_consistency.py`` configures the force trials and mass-shell check.
     Spatial mechanical momentum determines gamma and beta in every radiation
-    mode; the check alone does not establish force convergence.  ``images.py`` implements conducting-wall image charge
-    generation with optional macroparticle simulation support, applying stochastic
+    mode; the check alone does not establish force convergence.
+    ``images.py`` implements conducting-wall image charge generation with optional macroparticle simulation support, applying stochastic
     position and momentum spread errors through a legacy image prescription.
 
 ``configs/``
@@ -39,11 +41,11 @@ High-level anatomy
 
 ``legacy/``
     Archived notebooks from the original codebase.  They are kept for
-    historical reference only; production workflows should use ``core/`` and the
-    maintained CLI/GUI entry points.
+    historical reference only; new work should use ``core/`` through the CLI
+    or the Python API.
 
 ``examples/``
-    Ready-to-run examples and reference validation material.  The
+    Example scripts and reference validation material.  The
     ``validation/`` folder keeps historical notebooks and supporting examples,
     while maintained command-line workflows live under ``lw_integrator/``.
 
@@ -62,8 +64,8 @@ High-level anatomy
     runner (``sweep_runner.py``), testbed runner (``testbed_runner.py``), and the
     optimization GUI plugin (``optimization_plugin.py``).  The CLI sweep runner
     and the GUI call the same ``run_testbed()`` / ``SimulationOptions`` code
-    paths.  The GUI (``python -m lw_integrator.gui``) offers single runs, blind
-    sweeps and optimization; :doc:`quickstart` walks through them.
+    paths.  The beta GUI (``python -m lw_integrator.gui``) offers single runs,
+    blind sweeps and optimization; see :doc:`quickstart`.
 
 ``optimization/``
     Sweep and optimization engine shared by CLI and GUI.  Contains the parameter
@@ -80,8 +82,7 @@ High-level anatomy
     runner) are relocated to ``results/archive/incomplete/`` on save.
 
 ``docs/``
-    The documentation you are reading.  Sphinx builds
-    use the configuration in ``docs/source/conf.py`` and the helper script
+    The documentation you are reading.  Sphinx builds use the configuration in ``docs/source/conf.py`` and the helper script
     ``docs/build_docs.sh``.
 
 Pseudo-grid reduced solve sketch
@@ -183,8 +184,8 @@ Key ideas to keep in mind
   ``input_output.bunch_initialization.create_bunch_from_energy`` to obtain a
   correctly shaped state.
 * **Simulation modes are enumerated.**  ``SimulationType`` enumerates the three
-  configurations: conducting wall, switching wall, and bunch-to-bunch.  The enum still accepts the historical integer
-  values for compatibility.
+  configurations: conducting wall, switching wall, and bunch-to-bunch.  The
+  enum still accepts the historical integer values for compatibility.
 * **Startup modes are configurable.**  ``StartupMode`` switches between
   ``COLD_START`` (the default, suppressing early retarded forces; valid only
   where fields are negligible long enough to build history, see
@@ -192,8 +193,9 @@ Key ideas to keep in mind
   ``INERTIAL_PREHISTORY`` (a finite synthetic coasting prefix that supports
   exact retarded light-cone solves from active time zero), and
   ``APPROXIMATE_BACK_HISTORY`` (reconstructs a constant-velocity history that
-  matches the archived reference treatment).  Maintained CLI and GUI workflows
-  surface the enum so you can pick the right transient treatment per study.
+  matches the archived reference treatment; use it only as a labelled
+  diagnostic).  The CLI option ``--startup-mode`` and saved configurations
+  select the mode for each study.
   The exact inertial mode belongs to ``BUNCH_TO_BUNCH`` RFS/retarded-dipole
   runs, including fixed-step charge driver trains and the guarded
   checkpointed shared-lab-time route. It is required for exact visibility
@@ -216,7 +218,8 @@ Key ideas to keep in mind
   and opposite-bunch fields while same-bunch space charge remains confined to
   the reduced active/field-representative model.  ``slow_rotating_live`` replaces
   only a configurable fraction of the active set at a configured interval;
-  ``fixed_prefix`` is best treated as a diagnostic control.  Supported reduced B2B runs can
+  ``fixed_prefix`` is best treated as a diagnostic control.  Supported reduced
+  B2B runs can
   compact live causal histories while preserving full-state SoA/legacy outputs
   and retained-history diagnostics.  Unsupported configurations fall back to the
   canonical full solve.
@@ -250,25 +253,25 @@ Key ideas to keep in mind
 * **Full 3D bunch initialization is the preferred path for new work.**  Use
   ``momentum_axis``, ``starting_position_mm``, ``transverse_distance_mm``, and
   ``longitudinal_span_mm`` when defining new bunches. The CLI accepts these
-  fields directly in rider/driver JSON, and the main GUI exposes them
+  fields directly in rider/driver JSON, and the beta GUI exposes them
   through a ``Manual Particle Config`` tab with rider/driver JSON editors.
   Legacy off-axis fields such as ``transv_offset_x``, ``transv_offset_y``, and
   ``transv_dist`` remain available for compatibility and older studies,
   including optimization-plugin offset fractions converted to absolute
   positions (offset = fraction × aperture_radius).
-* **GUI and plotting tools.**  The Tkinter GUI is the usual interface for
-  interactive work and ``lw-simulate`` suits scripting and batch runs.  Native
-  PIC and the experimental boundary module use separate entry points.
+* **Interfaces and plotting tools.**  ``lw-simulate`` and the Python API
+  (``run_testbed()`` with ``SimulationOptions``) are the primary interfaces.
+  The Tkinter GUI is a beta convenience front end for interactive exploration.
+  Native PIC and the experimental boundary module use separate entry points.
   ``lw-generate-sweep-heatmap``, ``lw-plot-latest-live``,
   ``lw-plot-from-logcache-live`` and ``lw-plot-trajectory`` plot sweep results,
   live sweep logs and saved trajectories; see :doc:`quickstart` and
   ``--help`` for their options.
 * **Reference notebooks remain available.**  Historical validation notebooks are
-  retained for context, while maintained CLI and GUI workflows should be the
-  baseline for new scripted sweeps.
+  retained for context. Use the CLI or the Python API for new scripted sweeps.
 * **Need the math?**  See :doc:`theory` for the derivation of the covariant
-  equations of motion implemented in ``core/trajectory_integrator.py`` and the
+  equations of motion implemented in ``core/equations.py`` and the
   approximations used in the benchmark studies.
 
-With the map in hand, continue to :doc:`quickstart` to set up a development
-environment or jump to :doc:`validation` for the maintained validation workflow.
+Continue to :doc:`quickstart` to set up an environment, or see
+:doc:`validation` for the maintained validation workflow.

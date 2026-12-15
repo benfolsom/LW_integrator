@@ -10,24 +10,23 @@ Unequal-gamma pair causality investigation
    histories and checkpoint interfaces"), with their unit tests. The
    cancellation-inside-endpoint-solve case of
    ``test_window_cancel_flushes_latest_joint_history`` was ported from the
-   isolated worktree afterwards. This page is kept as the investigation record.
+   investigation branch afterwards. This page is kept as the investigation record.
 
 Scope and branch dependency
 -----------------------------
 
-This investigation was authorized on 2026-09-05. The isolated worktree
-``LW_integrator-aneutronic-pair-causality`` is based on
+This investigation started on 2026-09-05 on a separate branch based on
 ``feature/rfs-multirate-return`` at
-``9ca93775fa674b7dab8de1b9d40c00c04e1f8249``. It does not modify or merge the
-existing magnetic-dipole worktrees or the development checkout. These fixes
+``9ca93775fa674b7dab8de1b9d40c00c04e1f8249``. It did not modify or merge the
+magnetic-dipole branches or ``development``. These fixes
 depend on the shared-lab-time pair implementation in that feature revision;
 they are not a stand-alone retrofit to development's fixed-step driver.
 
 Reproducer and causal diagnosis
 ---------------------------------
 
-The study launcher ``run_pair_startup.py`` in the sibling aneutronic feasibility
-worktree reproduces the old failure with a 0.5 MeV counterpropagating electron,
+The study launcher ``run_pair_startup.py`` in the separate LW
+feasibility-studies repository reproduces the old failure with a 0.5 MeV counterpropagating electron,
 a proton moving at +0.01c, 100 pm transverse offset, and 1000 pm initial axial
 separation. Moments are explicitly zero, dipole sources and Stern--Gerlach forces
 are off, and the RFS path remains enabled to select exact charge histories.
@@ -84,8 +83,7 @@ It passes 52 tests after the fixes. Run with an existing compatible Python:
      --basetemp=/absolute/new/scratch --junitxml=/absolute/new/report.xml
 
 Use a new scratch path; pytest may clear an existing basetemp directory.
-The executed JUnit report is
-``/Users/benjaminfolsom/compute/aneutronic-shared-regressions-20260905-03.xml``.
+The executed JUnit report is not distributed with this repository.
 
 Study validation and limitations
 ----------------------------------
@@ -99,6 +97,6 @@ cancellations are incomplete runs, not physical failures or zero reaction yields
 Passing an encounter establishes causal coverage and numerical health for that
 case, not fusion, energy gain, or validity of the dipole formalism at nuclear
 scales. This remains a one-ion/one-electron path, not a three-species integrator.
-The complete study artifact inventory and measured outcomes are maintained in
+The complete study artifact inventory and measured outcomes are recorded in
 ``studies/beam_driven_aneutronic_fusion/shared_time_fix_results_2026-09-05.md``
-in the aneutronic feasibility worktree.
+in the separate LW feasibility-studies repository.

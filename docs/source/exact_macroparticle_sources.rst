@@ -8,18 +8,20 @@ remain unsupported.
 
 The sections through "Many-particle full-spin runner" preserve the Part 1
 audit and its historical decisions. The Part 2 section at the end describes
-the decisions made on 2026-10-02 and the implementation in this worktree.
+the decisions made on 2026-10-02 and their implementation.
 
 This audit applies to ``feature/exact-macroparticle-sources`` at
-``c8f57231a8b2aaed0e4c3268f271ead815f3c248``. The requested finite-source
-crossing implementation is incomplete. The exact stepping and source guards
+``c8f57231a8b2aaed0e4c3268f271ead815f3c248``. At that revision the
+finite-source crossing implementation was incomplete. The exact stepping and source guards
 have not been changed. Population diagnostics, a common laboratory-time
 reporting function, and a configurable full-spin position tolerance are
 implemented separately so they can be reviewed without changing the fields.
 
-The evidence motivating this task is section 1 and the closing section of
-``LW_feasibility_studies/studies/space_charge_crossing_compensation/report_lw_dynamics.md``.
-Its ``results/lw_capability/*.traceback.txt`` files confirm five setup
+The evidence motivating this audit is section 1 and the closing section of
+the space-charge crossing compensation report in the separate LW
+feasibility-studies repository
+(``studies/space_charge_crossing_compensation/report_lw_dynamics.md``). Its
+``results/lw_capability/*.traceback.txt`` files confirm five setup
 rejections. Those traces do not establish a subsequent history-gap or
 position-tolerance failure.
 
@@ -98,14 +100,14 @@ route do not need a new charge-scaling law. Legacy states containing only
 
 The ``macro_inertia`` mode in ``lw_integrator/testbed_runner.py`` changes
 observer charge and mass, and is incompatible with the representative-particle
-accounting requested here. Use representative dynamics for this study.
+accounting used here. Use representative dynamics for this study.
 
 The existing generic energy and momentum totals omit ``macro_population``.
 They remain unchanged for backward compatibility. The new
 ``core.macroparticle_diagnostics.population_weighted_totals`` reports
 population, total energy, kinetic energy, and mechanical momentum using
 $\sum_i N_i K_i$ and $\sum_i N_i\mathbf p_i$. Energy units are
-amu mm²/ns², and momentum units are amu mm/ns. It uses physical mass, gamma,
+amu mm^2/ns^2, and momentum units are amu mm/ns. It uses physical mass, gamma,
 and beta rather than canonical momentum, which includes a potential offset.
 
 These particle totals do not include near-field energy, radiation, external
@@ -179,14 +181,14 @@ It also needs parent-aware same-bunch exclusion, retained-history coverage,
 and endpoint-potential consistency. Alternatives are retaining every physical
 source history while reducing observer updates, or defining persistent cell
 quadrature histories. These have different approximation and performance
-properties. The unchanged representative reduction does not meet this brief's
-exact-source requirement. Task 4 is stopped at this consistency boundary; its
-guard remains in place.
+properties. The unchanged representative reduction does not meet the
+exact-source requirement of this audit. Work on this item stopped at this
+consistency boundary; its guard remains in place.
 
-Startup decision for Ben
-------------------------
+Startup decision
+----------------
 
-The requested ``AGENTS.md`` validation defaults specify ``COLD_START``. Exact
+The project's default settings for validation runs specify ``COLD_START``. Exact
 same-bunch fields explicitly require ``INERTIAL_PREHISTORY``; otherwise fields
 would appear only when each bunch-mate's first stored light cone arrives.
 The exact endpoint charge route itself also requires inertial prehistory.
@@ -201,11 +203,10 @@ stencils. The initial acceleration must be zero. This is an explicit fresh
 inertial-past boundary condition, not a restart assumption or a self-consistent
 interacting past. No common velocity is imposed on proton and electron inputs.
 
-Recommendation: keep the general startup default and ``AGENTS.md`` unchanged,
-and require explicit ``INERTIAL_PREHISTORY`` for supported exact-source runs.
-Ben must decide whether to accept that exception for the baseline and capability
-tests, or to introduce an exact-route-specific default. No startup default has
-been changed, and the decision remains open.
+The audit recommended keeping the general startup default unchanged and
+requiring explicit ``INERTIAL_PREHISTORY`` for supported exact-source runs,
+and left the decision open. Part 2 below adopts that approach for exact
+charge-cloud runs; general startup defaults are unchanged.
 
 Point-source probe and stepping decision
 ----------------------------------------
@@ -223,22 +224,22 @@ fails during driver endpoint canonical recomposition. The strict provider
 first reports that the source history does not bracket the observer light cone
 for both proton source indices. The endpoint continuation fallback subsequently
 raises ``ValueError: source beta magnitude must be less than one``. Both
-exceptions are preserved in
-``exact_macroparticle_validation/inertial_baseline.traceback.txt``.
+exceptions were recorded in an audit traceback file that is not distributed
+with this repository.
 
 This newly observed failure is distinct from the setup-only study traces.
-The force, source-history, and endpoint implementations are untouched by the
-changes in this worktree. No successful before/after exact baseline or coupled
+The audit did not change the force, source-history, or endpoint
+implementations. No successful before/after exact baseline or coupled
 crossing is claimed. Increasing the continuation range or suppressing its
 subluminal-speed check would not supply missing physical source history.
 
-Ben must decide whether to use the existing checkpointed, second-order,
+The audit left open whether to use the existing checkpointed, second-order,
 shared-laboratory-time adaptive route for exact macroparticle runs, or first
-change fixed-step source publication and continuation. This affects the runner
-and validation setup beyond adding an output diagnostic. Exact finite-source
-guard changes are stopped at this demonstrated decision boundary. No source
-history storage changes have been made, preserving separation from the other
-high-gamma task.
+to change fixed-step source publication and continuation. This affects the
+runner and validation setup beyond adding an output diagnostic. Exact
+finite-source guard changes stopped at this decision boundary, and source
+history storage was left unchanged, separate from the concurrent high-gamma
+work. Part 2 below uses the checkpointed adaptive route.
 
 Common laboratory-time reporting
 --------------------------------

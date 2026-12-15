@@ -23,7 +23,7 @@ The optimization deliberately changes no physical model.  It:
 
 No Metal or GPU kernel is used.  Profiling showed that branching light-cone
 root work, rather than large dense linear algebra, was the first low-risk
-bottleneck on this machine.
+bottleneck on the test machine.
 
 Hardware and environment
 ------------------------
@@ -136,7 +136,7 @@ The cold surcharge was about 0.752 s and maximum resident memory was
 arrays and every non-storage side channel bit-for-bit for both particles.  A
 separate paired audit compared all 600 complete dipole-gradient calls in the
 run and also found exact identity.  The benchmark report is
-``/tmp/lw-numba-roots-backend-300-order-fix.json`` with SHA-256
+``lw-numba-roots-backend-300-order-fix.json`` with SHA-256
 ``fce8950ebb4fcd578d94837b2352d2d372e3aba387553698f806a58338809bc8``.
 
 Reproduce the same comparison with an ordinary testbed configuration::
@@ -190,7 +190,7 @@ absolute disagreement was ``1.0181e-17 meV``.  This is about
 ``2.5e15`` times below the ``0.025 meV`` calibration budget.  Both cold and
 warm comparisons therefore passed the recorded tolerance contract.
 
-The report is ``/tmp/lw-numba-full-strict-300-final.json`` with SHA-256
+The report is ``lw-numba-full-strict-300-final.json`` with SHA-256
 ``990f669f3b2de5bcfa07be9707377a71c87d4e2c1a86562f43ca32e80178c7ac``.
 Reproduce it with::
 
@@ -262,16 +262,16 @@ run status.  Every dynamical trajectory array was bitwise identical.  The
 largest saved local-field difference was ``1.943e-13 T`` and the largest
 cumulative projection-energy difference was ``3.358e-13 meV``, compared with
 budgets of ``1e-12 T`` and ``0.025 meV``.  The report is
-``/tmp/lw-exact-retarded-complete-300.json`` with SHA-256
+``lw-exact-retarded-complete-300.json`` with SHA-256
 ``8d7461b5de531940e2a777adaf46f059ba8cedf0506022ff1f4b95878447f7cc``.
-This implementation check does not by itself authorize a merge or a long
+This implementation check is not by itself sufficient evidence for a merge or a long
 capture run; those remain independent decisions.
 
 The corresponding fresh-cache roots-exact run was bitwise identical to the
 all-Python reference across every public rider and driver array and side
 channel, both cold and warm.  It measured ``10.7346 s`` for Python,
 ``7.23290 s`` cold, and ``6.26003 s`` warm, or ``1.7148x`` warm speedup.  Its
-report is ``/tmp/lw-exact-retarded-roots-300.json`` with SHA-256
+report is ``lw-exact-retarded-roots-300.json`` with SHA-256
 ``79e148c334de5885bf0617173b12af9a2eb34fa5803479a263867fb358edad41``.
 
 Analytical charge-response backend
@@ -326,7 +326,7 @@ All gates passed.  On a 19,137-knot history the one-root prepared provider was
 trajectory measured 2.370 s for the analytical backend, 2.474 s for
 ``numba_full_strict_serial``, and 10.805 s for Python.  Four of 600 analytical
 calls used the declared segment-boundary fallback.  The accepted report is
-``/tmp/lw-analytic-charge-response-common-horizon-v2.json`` with SHA-256
+``lw-analytic-charge-response-common-horizon-v2.json`` with SHA-256
 ``854f1af56340798ad6dc8a81b34b79e0061f120fac369e68fbd9ebccedaa3ef4``.
 
 The first accepted version was the charge-source seam only.  The follow-on

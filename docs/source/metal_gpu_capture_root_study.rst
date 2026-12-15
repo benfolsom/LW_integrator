@@ -21,7 +21,7 @@ platform.
 The benchmark uses the real 19,137-knot driver history and final rider event
 from the finest short electron--proton calibration.  The recorded scratch
 input is
-``/tmp/lw-rfs-spin-complete-clean-009ecce-dt_0p015625-19137.json`` with
+``lw-rfs-spin-complete-clean-009ecce-dt_0p015625-19137.json`` with
 SHA-256
 ``a671d31e45b1d8ce16178a43deb30f501521e4c64da9c9978833117c480df44c``.
 That file is scratch evidence and is not required by ordinary installations.
@@ -268,15 +268,15 @@ timing metadata in the output JSON.
 
 The five final scratch reports and their SHA-256 values were:
 
-* ``/tmp/lw-metal-roots-capture-full-strict-final-1.json``:
+* ``lw-metal-roots-capture-full-strict-final-1.json``:
   ``ce8bdfe4838b24d6c9521d260ddca654bed43cfd13c6648b31aac6881a443ad4``;
-* ``/tmp/lw-metal-roots-capture-full-strict-final-2.json``:
+* ``lw-metal-roots-capture-full-strict-final-2.json``:
   ``17482cc155af2ab91b00e6d3ada39775c441649e6e3dbb1b06f99b6cb872386e``;
-* ``/tmp/lw-metal-roots-capture-full-strict-final-3.json``:
+* ``lw-metal-roots-capture-full-strict-final-3.json``:
   ``f1976e3349ad8a2c4ea04bba9aaaf5aaf6e9b40f77959205eb8786bb6c43b94b``;
-* ``/tmp/lw-metal-roots-capture-full-strict-final-4.json``:
+* ``lw-metal-roots-capture-full-strict-final-4.json``:
   ``c22391159307e5bc4910e7a7cfa99bd386412bebf7748ca0d51f87e0d6ca707a``;
-* ``/tmp/lw-metal-roots-capture-full-strict-final-5.json``:
+* ``lw-metal-roots-capture-full-strict-final-5.json``:
   ``b19fc6d27e35579de5b3b4a9291880dc7aba8af363198b26fd36d41402d0e17b``.
 
 The RST table above archives the decision-relevant medians so the conclusion

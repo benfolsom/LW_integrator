@@ -1,10 +1,11 @@
 Many-particle full-spin simulations
 ========================================
 
-Version 0.10.0 adds physical-particle and bunch input, GUI launch, and optional
-mixed RK4/RK3 stepping to the finite-spin engine. The :doc:`finite_spin_pair`
-interface remains available. Neither this release nor its examples change the
-defaults of the older charge-only, bunch, or sweep solvers.
+The finite-spin engine accepts physical-particle and bunch input, optional
+mixed RK4/RK3 stepping, and a GUI launcher (all added in version 0.10.0). The
+:doc:`finite_spin_pair` interface remains available. These additions and their
+examples do not change the defaults of the older charge-only, bunch, or sweep
+solvers.
 
 Start from ordinary particle input
 -----------------------------------
@@ -76,7 +77,7 @@ Each entry in ``particles`` accepts:
        zero; its norm must be strictly below one.
    * - ``rest_spin_native``
      - Three spin angular-momentum components in the kinetic-momentum rest
-       frame, in amu mm²/ns. Defaults to zero. These are not magnetic moments
+       frame, in amu mm^2/ns. Defaults to zero. These are not magnetic moments
        or spin quantum numbers. ``core.magnetic_dipole.HBAR_NATIVE`` supplies
        the native reduced Planck constant when that physical scale is intended.
    * - ``g``
@@ -152,7 +153,7 @@ not an assumed speedup.
 The tolerance file supplies six ``{"absolute": ..., "relative": ...}``
 objects: ``position_mm``, ``momentum_native``, ``spin_native``,
 ``impulse_native``, ``torque_native``, and ``mass_exchange``. Units are mm,
-amu mm/ns, amu mm²/ns, amu mm/ns, amu mm²/ns, and amu², respectively.
+amu mm/ns, amu mm^2/ns, amu mm/ns, amu mm^2/ns, and amu^2, respectively.
 ``maximum_trials`` is optional and defaults to 512. No universal tolerance
 values are assigned by this release. Absolute tolerances can dominate tiny
 reaction quantities even when a small relative tolerance is supplied.
@@ -162,8 +163,8 @@ Internal control supports reaction off and both full-dipole options, not
 Connected single-fit histories still require fixed recording intervals;
 internal adaptation does not enable arbitrary adaptive history recording.
 
-GUI
-----
+GUI (beta)
+----------
 
 Open **Full-spin particles…** in the main window, or run
 ``python -m lw_integrator.nonlinear_pair_gui``. Choose ``particles`` under

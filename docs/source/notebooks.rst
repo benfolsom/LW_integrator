@@ -2,15 +2,14 @@ Working with the notebooks
 ==========================
 
 Several historical Jupyter notebooks ship with the repository as reference
-material.  Maintained CLI and GUI workflows are the baseline for new
+material.  The maintained CLI and Python API workflows are the baseline for new
 development, but the notebooks remain useful for understanding older studies.
 
 Environment setup
 -----------------
 
 * Use the environment setup in :doc:`quickstart`, with the ``examples,docs``
-  extras for Jupyter, widgets, and notebook rendering. Keep environment and
-  cache payloads outside the synchronized source tree.
+  extras for Jupyter, widgets, and notebook rendering.
 * Launch VS Code or Jupyter Lab from the repository root when inspecting
   historical notebooks.
 
@@ -41,5 +40,5 @@ Best practices
   any custom modules without executing the cells (``nbsphinx_execute = 'never'``
   in ``conf.py`` avoids long builds).
 
-Need a notebook-specific tweak?  Prefer moving reusable behavior into maintained
-modules, then keep notebook code as a thin reference layer.
+For notebook-specific changes, prefer moving reusable behaviour into maintained
+modules and keep notebook code as a thin reference layer.

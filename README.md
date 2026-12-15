@@ -2,7 +2,8 @@
 
 The Liénard–Wiechert Integrator (LWI) tracks relativistic charged particles
 with retarded Liénard–Wiechert fields. It evaluates retarded potentials in a
-covariant formulation to obtain first-principles beam dynamics, and it is used
+covariant formulation to compute beam dynamics directly from the particle
+fields, and it is used
 for studies of beam loading, recoil reduction, residual-wake acceleration and
 bunch-to-bunch energy exchange. The method is described in
 _Relativistic beam loading, recoil-reduction, and residual-wake acceleration
@@ -14,8 +15,6 @@ includes substantial changes since that publication.
 **Documentation:** [lw-integrator.readthedocs.io/en/latest](https://lw-integrator.readthedocs.io/en/latest)
 (sources in [`docs/source`](docs/source)). **Release notes:** [CHANGELOG.md](CHANGELOG.md).
 
-![LW Integrator GUI](docs/assets/gui_screenshot.png)
-
 ## Contents
 
 1. [Capabilities](#capabilities)
@@ -24,7 +23,8 @@ includes substantial changes since that publication.
 4. [Examples and configurations](#examples-and-configurations)
 5. [Repository layout](#repository-layout)
 6. [Documentation](#documentation)
-7. [Citation and licence](#citation-and-licence)
+7. [Related packages](#related-packages)
+8. [Citation and licence](#citation-and-licence)
 
 ## Capabilities
 
@@ -44,8 +44,8 @@ checks.
   endpoint route) and, for labelled diagnostics only, `APPROXIMATE_BACK_HISTORY`.
 - **Radiation reaction.** `lw-simulate --radiation-reaction-mode` selects
   `off`, `diagnostic_only`, `power_matched_damping`, `medina_lad` (the default)
-  or `medina_lad_validity`. The mode is also set from the GUI and saved
-  configs. See [radiation reaction](docs/source/radiation_reaction_plan.rst).
+  or `medina_lad_validity`. The mode can also be set in saved JSON configs.
+  See [radiation reaction](docs/source/radiation_reaction_plan.rst).
 - **Self-consistency and the mass shell.** Spatial mechanical momentum
   determines the on-shell γ and β. Two `fixed_geometry` force trials are the
   default; the check measures the mass shell, not force convergence or the
@@ -59,8 +59,8 @@ checks.
   pseudo-grid reduced solver for `BUNCH_TO_BUNCH` studies.
 - **Magnetic moments and finite-spin particles.** Experimental intrinsic
   magnetic dipole moments, a pair solver with coupled magnetic self-reaction
-  and resumable checkpoints, and a many-particle full-spin runner (GUI button
-  **Full-spin particles…**). See [finite-spin pair](docs/source/finite_spin_pair.rst),
+  and resumable checkpoints, and a many-particle full-spin runner. See
+  [finite-spin pair](docs/source/finite_spin_pair.rst),
   [full-spin particles](docs/source/full_spin_particles.rst) and
   [checkpoints](docs/source/checkpoints.rst).
 - **Native PIC core.** Particle-in-cell solver with NumPy, MLX and CuPy
@@ -71,26 +71,16 @@ checks.
 - **Stochastic emission and photon transport.** Experimental and off by
   default; see [stochastic emission](docs/source/stochastic_quantum_emission.rst)
   and [photon transport](docs/source/photon_transport.rst).
-- **GUI, CLI and sweeps.** A Tkinter GUI for single runs, blind parameter
-  sweeps and optimisation (Genetic Algorithm, Differential Evolution,
-  Nelder–Mead, multi-start); the `lw-simulate` command for single runs and
-  sweeps from JSON; parallel sweep workers; and plotting tools for sweep
-  heatmaps, live sweep logs and saved trajectories. The CLI sweep runner and
-  the GUI share `run_testbed()` and `SimulationOptions`; native PIC is a
-  separate path with no GUI parity claim.
+- **Interfaces.** The `lw-simulate` command runs single simulations and
+  parameter sweeps from JSON, with parallel sweep workers; the Python API
+  (`run_testbed()` with `SimulationOptions`) runs the same testbed
+  configurations from scripts.
+  Plotting tools cover sweep heatmaps, live sweep logs and saved trajectories.
+  A Tkinter GUI (beta) offers single runs, blind sweeps and optimisation
+  (Genetic Algorithm, Differential Evolution, Nelder–Mead, multi-start) and
+  shares the same `run_testbed()` code path. Native PIC is a separate path.
 
 ## Installation
-
-The GUI needs Tkinter, which is not pip-installable. Install it at system
-level if `import tkinter` fails:
-
-```bash
-sudo apt-get install python3-tk python3-dev      # Debian/Ubuntu
-sudo dnf install python3-tkinter python3-devel   # Fedora/RHEL
-brew install python-tk@3.11                      # macOS with Homebrew Python
-```
-
-The Python.org installers for macOS and Windows include Tkinter.
 
 Python 3.10 or later is required (the documentation checks run on 3.11).
 Create a project-specific environment and install from a checkout:
@@ -99,23 +89,17 @@ Create a project-specific environment and install from a checkout:
 git clone https://github.com/benfolsom/LW_integrator
 cd LW_integrator
 python3 -m venv .venv && source .venv/bin/activate
-pip install -e .                    # simulation and GUI
+pip install -e .                    # simulation, CLI and plotting tools
 pip install -e ".[dev]"             # plus pytest, black, flake8, mypy, bump2version
 pip install -e ".[dev,examples,docs]"   # plus Jupyter notebooks and Sphinx
 ```
 
-If matplotlib reports GUI backend errors, set `MPLBACKEND=TkAgg`.
+The optional GUI also needs Tkinter; see [GUI (beta)](#gui-beta).
 
 ## Quick start
 
-Launch the GUI:
-
-```bash
-python -m lw_integrator.gui
-```
-
-Run the command-line entry point with its defaults (a 35 MeV electron
-approaching a conducting aperture, `medina_lad` radiation reaction):
+The CLI and the Python API are the primary interfaces. Run the command-line
+entry point with its defaults (a 35 MeV electron approaching a conducting aperture, `medina_lad` radiation reaction):
 
 ```bash
 lw-simulate --quiet
@@ -123,8 +107,8 @@ lw-simulate --steps 250 --time-step 5e-4 --aperture-radius 0.5 --output run.json
 lw-simulate --radiation-reaction-mode off --quiet     # baseline without recoil
 ```
 
-Run a saved GUI/testbed configuration unchanged. `--testbed-config` takes the
-full GUI schema (`rider_params`, `driver_params`, `core_params`); the JSON is
+Run a saved testbed configuration unchanged. `--testbed-config` takes the
+full testbed schema (`rider_params`, `driver_params`, `core_params`); the JSON is
 authoritative and ordinary direct-run arguments are not a general override
 layer:
 
@@ -146,6 +130,20 @@ lw-simulate --sweep-config configs/sweep_configs/<sweep>.json -j 4
 Python as `lw_integrator.cli.main(argv)`; `examples/entrypoint_demo.py` shows
 both patterns.
 
+From Python, load a testbed configuration and run it directly:
+
+```python
+from pathlib import Path
+
+from lw_integrator.testbed_runner import load_config, run_testbed
+
+options = load_config(
+    Path("configs/run_configs/example_b2b_counter_propagating_proton_bunches.json")
+)
+result = run_testbed(options)
+print(result.metrics)
+```
+
 Post-processing commands installed with the package:
 
 ```bash
@@ -160,10 +158,32 @@ lw-tabulate-best-runs                                 # best runs of an optimisa
 Run the tests with `pytest` (markers such as `-m unit` and `-m physics` narrow
 the selection).
 
+### GUI (beta)
+
+The GUI is a beta convenience front end; use the CLI or the Python API for
+studies. It needs Tkinter, which is not pip-installable. Install it at system
+level if `import tkinter` fails:
+
+```bash
+sudo apt-get install python3-tk python3-dev      # Debian/Ubuntu
+sudo dnf install python3-tkinter python3-devel   # Fedora/RHEL
+brew install python-tk@3.11                      # macOS with Homebrew Python
+```
+
+The Python.org installers for macOS and Windows include Tkinter. Launch the
+GUI with:
+
+```bash
+python -m lw_integrator.gui
+```
+
+If matplotlib reports GUI backend errors, set `MPLBACKEND=TkAgg`. A
+[screenshot](docs/assets/gui_screenshot.png) shows the main window.
+
 ## Examples and configurations
 
-Example JSON files live under `configs/`; load them from the GUI
-(**Configuration & Control → Load**) or pass them to the CLI.
+Example JSON files live under `configs/`. Pass them to the CLI, or load them
+in the GUI (**Configuration & Control → Load**).
 
 | Directory | Contents |
 | --- | --- |
@@ -181,7 +201,7 @@ numerical-parity baseline.
 ```
 LW_integrator/
 ├── core/                 # Integrator, retarded fields, native PIC, boundaries
-├── lw_integrator/        # CLI, GUI, sweep runner, testbed runner, plotting tools
+├── lw_integrator/        # CLI, sweep and testbed runners, plotting tools, GUI (beta)
 ├── optimization/         # Sweep/optimization engine, metrics, result I/O
 ├── input_output/         # Particle bunch initialisation utilities
 ├── configs/              # JSON run and sweep configurations
@@ -204,6 +224,11 @@ LW_integrator/
   established.
 - Build the documentation locally with `bash docs/build_docs.sh` (add `-w` for
   live rebuilds).
+
+## Related packages
+
+[`lwi_ring`](https://github.com/benfolsom/lwi_ring), a particle-in-cell ring
+driver for space-charge-compensated proton rings, builds on this integrator.
 
 ## Citation and licence
 
